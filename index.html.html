@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Valentine's Day Fun</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Arial Rounded MT Bold', cursive, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            position: relative;
+            touch-action: manipulation;
+        }
+
+        html {
+            height: -webkit-fill-available;
+        }
+
+        .container {
+            max-width: 100%;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.96);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            border: 5px solid #ff6b8b;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #ff4d7e;
+            font-size: clamp(2rem, 7vw, 3rem);
+            margin-bottom: 8px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+            line-height: 1.2;
+            padding: 0 10px;
+        }
+
+        .subtitle {
+            color: #ff6b8b;
+            font-size: clamp(1rem, 4vw, 1.4rem);
+            margin-bottom: 20px;
+            padding: 0 10px;
+            line-height: 1.3;
+        }
+
+        .game-area {
+            background-color: rgba(255, 235, 238, 0.9);
+            border-radius: 15px;
+            padding: 20px 15px;
+            margin: 20px 0;
+            border: 4px dashed #ff9eb5;
+            min-height: 60vh;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .instructions {
+            background-color: #fff0f3;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-left: 4px solid #ff6b8b;
+            font-size: clamp(0.9rem, 3.5vw, 1.1rem);
+            color: #a63a5e;
+            line-height: 1.4;
+            text-align: left;
+        }
+
+        .instructions i {
+            margin-right: 8px;
+            color: #ff4d7e;
+        }
+
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .valentine-button {
+            padding: clamp(15px, 4vw, 20px) clamp(25px, 6vw, 40px);
+            font-size: clamp(1.2rem, 4.5vw, 1.5rem);
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s ease;
+            position: relative;
+            z-index: 5;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 300px;
+            min-height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            touch-action: manipulation;
+        }
+
+        .yes-button {
+            background-color: #ff6b8b;
+            color: white;
+            border: 3px solid #ff4d7e;
+        }
+
+        .no-button {
+            background-color: #a0e7ff;
+            color: #0066cc;
+            border: 3px solid #66c2ff;
+        }
+
+        .valentine-button:active {
+            transform: scale(0.95);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .sticker {
+            position: absolute;
+            font-size: clamp(1.5rem, 6vw, 2.5rem);
+            z-index: 1;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .heart {
+            color: #ff4d7e;
+        }
+
+        .cupid {
+            color: #ff9a00;
+        }
+
+        .flower {
+            color: #ff6b8b;
+        }
+
+        .kiss {
+            color: #ff3366;
+        }
+
+        .message {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border: 3px solid #ffc3d5;
+            display: none;
+            animation: fadeIn 1s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .message h2 {
+            color: #ff4d7e;
+            margin-bottom: 8px;
+            font-size: clamp(1.3rem, 5vw, 1.8rem);
+        }
+
+        .message p {
+            color: #a63a5e;
+            font-size: clamp(1rem, 3.5vw, 1.2rem);
+            line-height: 1.4;
+            margin-bottom: 10px;
+        }
+
+        .footer {
+            margin-top: 20px;
+            color: #ff6b8b;
+            font-size: clamp(0.8rem, 3vw, 1rem);
+            padding: 0 10px;
+        }
+
+        .hearts-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .heart-bg {
+            position: absolute;
+            color: rgba(255, 107, 139, 0.15);
+            font-size: clamp(1rem, 4vw, 2rem);
+            animation: float 15s linear infinite;
+            pointer-events: none;
+        }
+
+        /* Mobile-specific optimizations */
+        @media (hover: hover) and (pointer: fine) {
+            .valentine-button:hover {
+                transform: scale(1.05);
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+                border-width: 4px;
+            }
+            
+            .game-area {
+                padding: 15px 10px;
+                min-height: 55vh;
+            }
+            
+            .valentine-button {
+                min-height: 55px;
+                padding: 14px 20px;
+            }
+            
+            .instructions {
+                padding: 10px;
+                margin-bottom: 12px;
+            }
+        }
+
+        @media (max-width: 350px) {
+            .container {
+                padding: 12px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .game-area {
+                min-height: 50vh;
+            }
+        }
+
+        /* Landscape orientation support */
+        @media (orientation: landscape) and (max-height: 600px) {
+            .container {
+                max-width: 90%;
+                padding: 15px;
+            }
+            
+            .game-area {
+                min-height: 40vh;
+            }
+            
+            .buttons-container {
+                flex-direction: row;
+                gap: 20px;
+            }
+            
+            .valentine-button {
+                width: 45%;
+                min-height: 50px;
+                padding: 12px 20px;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-15px) rotate(10deg);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Confetti for mobile */
+        .confetti {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* Prevent text selection on buttons */
+        .valentine-button::selection {
+            background: transparent;
+        }
+
+        /* Improve touch feedback */
+        .valentine-button:active {
+            opacity: 0.9;
+        }
+
+        /* Safe area support for notch phones */
+        @supports (padding: max(0px)) {
+            .container {
+                padding-left: max(20px, env(safe-area-inset-left));
+                padding-right: max(20px, env(safe-area-inset-right));
+                padding-top: max(20px, env(safe-area-inset-top));
+                padding-bottom: max(20px, env(safe-area-inset-bottom));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background hearts -->
+    <div class="hearts-background" id="hearts-bg"></div>
+
+    <div class="container">
+        <h1><i class="fas fa-heart heart"></i> Valentine's Fun <i class="fas fa-heart heart"></i></h1>
+        <p class="subtitle">Tap the buttons... if you can catch them!</p>
+        
+        <div class="instructions">
+            <p><i class="fas fa-info-circle"></i> These buttons are shy! They'll move when you try to tap them. Can you catch both?</p>
+        </div>
+        
+        <div class="game-area" id="game-area">
+            <!-- Stickers will be dynamically added here -->
+            
+            <div class="buttons-container">
+                <button class="valentine-button yes-button" id="yes-button">
+                    <i class="fas fa-heart"></i> Yes! <i class="fas fa-heart"></i>
+                </button>
+                <button class="valentine-button no-button" id="no-button">
+                    <i class="fas fa-times-circle"></i> No! <i class="fas fa-times-circle"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="message" id="success-message">
+            <h2><i class="fas fa-heart heart"></i> You caught me! <i class="fas fa-heart heart"></i></h2>
+            <p>Even though these buttons try to run away, my heart will always stay with you!</p>
+            <p><strong>Happy Valentine's Day!</strong> <i class="fas fa-heart heart"></i></p>
+            <p style="margin-top: 12px; font-size: 0.9rem;">Refresh to play again!</p>
+        </div>
+        
+        <div class="footer">
+            <p>Made with <i class="fas fa-heart" style="color:#ff4d7e;"></i> for Valentine's Day</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const yesButton = document.getElementById('yes-button');
+            const noButton = document.getElementById('no-button');
+            const gameArea = document.getElementById('game-area');
+            const successMessage = document.getElementById('success-message');
+            const heartsBg = document.getElementById('hearts-bg');
+            
+            // Check if on mobile
+            const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+            
+            // Create background hearts (fewer on mobile for performance)
+            const heartCount = isMobile ? 15 : 25;
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-bg');
+                heart.innerHTML = '<i class="fas fa-heart"></i>';
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.top = `${Math.random() * 100}%`;
+                heart.style.fontSize = `${Math.random() * 15 + 10}px`;
+                heart.style.animationDuration = `${Math.random() * 20 + 10}s`;
+                heart.style.animationDelay = `${Math.random() * 5}s`;
+                heartsBg.appendChild(heart);
+            }
+            
+            // Create cute stickers (fewer on mobile)
+            const stickers = [
+                {icon: 'fas fa-heart', class: 'heart'},
+                {icon: 'fas fa-dove', class: 'cupid'},
+                {icon: 'fas fa-kiss-wink-heart', class: 'kiss'},
+                {icon: 'fas fa-heart', class: 'heart'},
+                {icon: 'fas fa-flower', class: 'flower'},
+                {icon: 'fas fa-gift', class: 'cupid'},
+                {icon: 'fas fa-heart', class: 'heart'},
+            ];
+            
+            // Use fewer stickers on mobile for better performance
+            const stickerCount = isMobile ? 5 : 10;
+            for (let i = 0; i < stickerCount; i++) {
+                const sticker = stickers[i % stickers.length];
+                const stickerElement = document.createElement('div');
+                stickerElement.classList.add('sticker', sticker.class);
+                stickerElement.innerHTML = `<i class="${sticker.icon}"></i>`;
+                stickerElement.style.left = `${Math.random() * 80 + 10}%`;
+                stickerElement.style.top = `${Math.random() * 70 + 15}%`;
+                stickerElement.style.fontSize = `${Math.random() * 20 + 15}px`;
+                stickerElement.style.animationDuration = `${Math.random() * 5 + 3}s`;
+                stickerElement.style.animationDelay = `${i * 0.5}s`;
+                stickerElement.style.transform = `rotate(${Math.random() * 30 - 15}deg)`;
+                gameArea.appendChild(stickerElement);
+            }
+            
+            // Track button states
+            let yesClicked = false;
+            let noClicked = false;
+            let isMoving = false;
+            let moveDelay = isMobile ? 100 : 50; // Slower movement on mobile
+            
+            // Function to move button to a random position
+            function moveButton(button) {
+                if (isMoving) return;
+                
+                isMoving = true;
+                
+                const gameAreaRect = gameArea.getBoundingClientRect();
+                const buttonRect = button.getBoundingClientRect();
+                
+                // Calculate max positions with mobile-safe margins
+                const margin = 10;
+                const maxX = gameAreaRect.width - buttonRect.width - margin * 2;
+                const maxY = gameAreaRect.height - buttonRect.height - margin * 2;
+                
+                // Generate random position within game area
+                const randomX = Math.floor(Math.random() * maxX) + margin;
+                const randomY = Math.floor(Math.random() * maxY) + margin;
+                
+                // Apply new position with smooth transition
+                button.style.position = 'absolute';
+                button.style.transition = 'left 0.3s ease, top 0.3s ease';
+                button.style.left = `${randomX}px`;
+                button.style.top = `${randomY}px`;
+                
+                // Reset moving flag after delay
+                setTimeout(() => {
+                    isMoving = false;
+                    button.style.transition = '';
+                }, moveDelay);
+                
+                // Check if both buttons have been caught
+                checkBothButtonsClicked();
+            }
+            
+            // Function to check if both buttons have been "caught"
+            function checkBothButtonsClicked() {
+                if (yesClicked && noClicked) {
+                    setTimeout(() => {
+                        successMessage.style.display = 'block';
+                        // Scroll to message on mobile
+                        successMessage.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+                        createConfetti();
+                    }, 500);
+                }
+            }
+            
+            // Touch/mouse events for yes button
+            yesButton.addEventListener(isMobile ? 'touchstart' : 'mouseover', function(e) {
+                if (isMobile) e.preventDefault();
+                if (!yesClicked && !isMoving) {
+                    moveButton(yesButton);
+                }
+            });
+            
+            // Touch/mouse events for no button
+            noButton.addEventListener(isMobile ? 'touchstart' : 'mouseover', function(e) {
+                if (isMobile) e.preventDefault();
+                if (!noClicked && !isMoving) {
+                    moveButton(noButton);
+                }
+            });
+            
+            // Click/tap events to catch buttons
+            yesButton.addEventListener(isMobile ? 'touchend' : 'click', function(e) {
+                if (isMobile) e.preventDefault();
+                if (!yesClicked) {
+                    yesClicked = true;
+                    yesButton.style.backgroundColor = '#ff4d7e';
+                    yesButton.style.cursor = 'default';
+                    yesButton.innerHTML = '<i class="fas fa-heart"></i> Caught! <i class="fas fa-heart"></i>';
+                    yesButton.style.transform = 'scale(0.95)';
+                    yesButton.style.boxShadow = '0 0 0 3px #ffc3d5';
+                    yesButton.style.transition = 'all 0.3s';
+                    
+                    // Provide haptic feedback on supported devices
+                    if (isMobile && navigator.vibrate) {
+                        navigator.vibrate(50);
+                    }
+                }
+            });
+            
+            noButton.addEventListener(isMobile ? 'touchend' : 'click', function(e) {
+                if (isMobile) e.preventDefault();
+                if (!noClicked) {
+                    noClicked = true;
+                    noButton.style.backgroundColor = '#66c2ff';
+                    noButton.style.cursor = 'default';
+                    noButton.innerHTML = '<i class="fas fa-heart"></i> Caught! <i class="fas fa-heart"></i>';
+                    noButton.style.transform = 'scale(0.95)';
+                    noButton.style.boxShadow = '0 0 0 3px #c2e7ff';
+                    noButton.style.transition = 'all 0.3s';
+                    
+                    // Provide haptic feedback on supported devices
+                    if (isMobile && navigator.vibrate) {
+                        navigator.vibrate(50);
+                    }
+                }
+            });
+            
+            // Prevent context menu on long press for mobile
+            if (isMobile) {
+                yesButton.addEventListener('contextmenu', e => e.preventDefault());
+                noButton.addEventListener('contextmenu', e => e.preventDefault());
+                gameArea.addEventListener('contextmenu', e => e.preventDefault());
+            }
+            
+            // Create mobile-optimized confetti effect
+            function createConfetti() {
+                const colors = ['#ff4d7e', '#ff6b8b', '#ff9eb5', '#a0e7ff', '#66c2ff'];
+                const confettiCount = isMobile ? 50 : 100;
+                
+                for (let i = 0; i < confettiCount; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.innerHTML = '<i class="fas fa-heart"></i>';
+                    confetti.classList.add('confetti');
+                    confetti.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.fontSize = `${Math.random() * 12 + 8}px`;
+                    confetti.style.left = `${Math.random() * 100}vw`;
+                    confetti.style.top = '-20px';
+                    confetti.style.opacity = '0.9';
+                    confetti.style.zIndex = '1000';
+                    confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    
+                    document.body.appendChild(confetti);
+                    
+                    // Animate confetti falling
+                    const animation = confetti.animate([
+                        { transform: 'translate(0, 0) rotate(0deg)', opacity: 1 },
+                        { transform: `translate(${Math.random() * 100 - 50}px, ${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                    ], {
+                        duration: Math.random() * 2000 + 1500,
+                        easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+                    });
+                    
+                    // Remove confetti after animation completes
+                    animation.onfinish = () => {
+                        confetti.remove();
+                    };
+                }
+                
+                // Haptic feedback for celebration
+                if (isMobile && navigator.vibrate) {
+                    navigator.vibrate([100, 50, 100]);
+                }
+            }
+            
+            // Initialize button positions with a small delay
+            setTimeout(() => {
+                moveButton(yesButton);
+                moveButton(noButton);
+            }, 300);
+            
+            // Handle orientation change
+            let orientationTimeout;
+            window.addEventListener('orientationchange', function() {
+                // Clear any pending timeout
+                clearTimeout(orientationTimeout);
+                
+                // Delay button repositioning after orientation change
+                orientationTimeout = setTimeout(() => {
+                    if (!yesClicked) moveButton(yesButton);
+                    if (!noClicked) moveButton(noButton);
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>
